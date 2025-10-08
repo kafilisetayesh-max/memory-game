@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #c0bbf1;
+}
+.row-container {
+  display: flex;
+  flex-direction: row;
+}
+.container {
+  width: 70vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+h1 {
+  align-self: center;
+  font-size: 2.5rem;
+  color: rgb(247, 247, 247);
+}
+.new-game-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.8rem;
+  width: 200px;
+  font-size: 1.2rem;
+  font-weight: bolder;
+  border-radius: 0.7rem;
+  border-style: none;
+  background-color: rgb(57, 98, 90);
+  color: white;
+  margin-top: 4px;
+}
+
+.new-game-btn:hover {
+  border: 2px solid black;
+  cursor: pointer;
+}
+.card {
+  position: relative;
+}
+.card img {
+  width: 100;
+  display: block;
+  border-radius: 6px;
+  padding: 15px;
+}
+.front-face {
+  width: 200px;
+  height: 200px;
+  padding: 10px;
+  background-color: #33333e;
+}
+.back-face {
+  width: 200px;
+  height: 200px;
+  padding: 10px;
+  background-color: #33333e;
+}
+.card .front-face {
+  position: absolute;
+  transform: rotateY(90deg);
+  transition: all ease-in 0.25s;
+}
+.flipped .front-face {
+  transform: rotateY(0deg);
+  transition-delay: 0.25s;
+  scale: 1.2;
+  transition: all 1s ease;
+}
+.card .back-face {
+  transition: all ease-in 0.15s;
+  transition-delay: 0.25s;
+}
+.flipped .back-face {
+  transform: rotateY(90deg);
+  transition-delay: 0s;
+}
+
+.memory-game {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  place-items: center;
+  row-gap: 2rem;
+  gap: 2rem;
+}
+.winning {
+  color: white;
+  background-color: #33333e;
+
+  height: 5vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+p {
+  font-size: xx-large;
+}
+.rest-container {
+  display: flex;
+  flex-direction: column;
+  width: 25vw;
+}
+
+body.dark-mode {
+  background-color: #01001f;
+}
+.theme-btn-container {
+  display: flex;
+  align-items: center;
+  justify-content: right;
+  padding: 25px;
+}
+.theme-btn {
+  width: 55px;
+  font-size: 1.2rem;
+}
+@media (max-width: 1159px) {
+  body {
+    display: flex;
+    justify-content: center;
+  }
+  .row-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .memory-game {
+    padding: 15px;
+    width: 500px;
+    height: 400px;
+  }
+  .front-face {
+    width: 100px;
+    height: 100px;
+    padding: 1px;
+    background-color: #33333e;
+  }
+  .back-face {
+    width: 100px;
+    height: 100px;
+    padding: 1px;
+    background-color: #33333e;
+  }
+  .rest-container {
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 500px;
+    height: 300px;
+  }
+  p {
+    font-size: large;
+  }
+}
+@media (max-width: 570px) {
+  .memory-game {
+    grid-template-columns: 1fr 1fr 1fr;
+    height: 600px;
+  }
+  .rest-container {
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 500px;
+    height: 200px;
+  }
+}
+@media (max-width: 570px) {
+  .memory-game {
+    grid-template-columns: 1fr 1fr;
+    height: 600px;
+    width: 300px;
+  }
+  .row-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+  }
+  .rest-container {
+    width: 220px;
+    padding: 10px;
+    margin-right: 30px;
+  }
+  h1 {
+    font-size: large;
+  }
+  p {
+    font-size: medium;
+  }
+  button {
+    padding: 5px;
+    width: 120px;
+    height: 25px;
+    font-size: 0.9rem;
+  }
+}
